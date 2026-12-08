@@ -4,23 +4,27 @@ import type { ActionResult, EntryRow, OverviewResult, PageResult } from '@/data/
 
 export { moduleMeta }
 
-export async function listEntries(
+/** 读取模块的单页数据；分页链与取消语义由 module-list-store 统一管理。 */
+export async function fetchModulePage(
   key: string,
+  page: number,
+  size: number,
   filters: Record<string, string> = {},
+  signal?: AbortSignal,
 ): Promise<PageResult> {
   const query = new URLSearchParams(filters)
-  query.set('size', '200')
-  const items: EntryRow[] = []
-  for (let page = 1; ; page++) {
-    query.set('page', String(page))
-    const response = await request(`/api/${key}?${query}`)
-    if (!response.ok) throw new Error('业务数据读取失败')
-    const result: PageResult = await response.json()
-    items.push(...result.items)
-    if (!result.items.length || items.length >= result.total) {
-      return { ...result, items, total: items.length }
-    }
-  }
+  query.set('page', String(page))
+  query.set('size', String(size))
+  const response = await request(`/api/${key}?${query.toString()}`, { signal })
+  if (!response.ok) throw new Error('业务数据读取失败')
+  return (await response.json()) as PageResult
+}
+
+/** 列表与详情共用同一后端记录与同一份业务编号。 */
+export async function fetchEntry(key: string, id: number): Promise<EntryRow> {
+  const response = await request(`/api/${key}/${id}`)
+  if (!response.ok) throw new Error('业务详情读取失败')
+  return (await response.json()) as EntryRow
 }
 
 export async function createEntry(
@@ -31,7 +35,7 @@ export async function createEntry(
     method: 'POST',
     body: JSON.stringify({ values }),
   })
-  return await response.json()
+  return (await response.json()) as ActionResult
 }
 
 export async function runAction(
@@ -43,7 +47,7 @@ export async function runAction(
     method: 'POST',
     body: JSON.stringify({ action }),
   })
-  return await response.json()
+  return (await response.json()) as ActionResult
 }
 
 export async function downloadEntries(
@@ -66,5 +70,5 @@ export async function downloadEntries(
 export async function loadOverview(): Promise<OverviewResult> {
   const response = await request('/api/overview')
   if (!response.ok) throw new Error('运营概览读取失败')
-  return await response.json()
+  return (await response.json()) as OverviewResult
 }

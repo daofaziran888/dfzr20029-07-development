@@ -251,3 +251,345 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* ============================================================
+   跨模块分页：已取页 / 未取续页 / 失败重试
+   ============================================================ */
+.data-row {
+  cursor: pointer;
+}
+.data-row:hover td {
+  background: #f3f8f4;
+}
+.detail-link {
+  font-weight: 700;
+  margin-right: 4px;
+}
+.pager-panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+.pager-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: #344e40;
+  margin-bottom: 10px;
+}
+.pager-pages-text {
+  color: var(--muted);
+}
+.pager-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.page-chip {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #f6f8f6;
+  color: #50665e;
+  cursor: pointer;
+}
+.page-chip.page-chip-ok {
+  background: #e2efe4;
+  border-color: #9cc4a4;
+  color: #163e32;
+  font-weight: 700;
+}
+.page-chip.page-chip-loading {
+  background: #e8f0fe;
+  border-color: #9db8e8;
+  color: #1f4fa8;
+}
+.page-chip.page-chip-error {
+  background: #fdeceb;
+  border-color: #e0a39e;
+  color: #b42318;
+  font-weight: 700;
+}
+.page-chip.page-chip-idle {
+  border-style: dashed;
+  color: #8a9a92;
+}
+.pager-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.pager-error {
+  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ============================================================
+   跨模块交接清单
+   ============================================================ */
+.handover-panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid #175849;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.handover-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.handover-head h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: #163e32;
+}
+.handover-rule {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 760px;
+}
+.handover-resume {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  margin: 12px 0 6px;
+}
+.resume-input {
+  display: grid;
+  gap: 4px;
+  min-width: 240px;
+  flex: 1 1 260px;
+}
+.resume-input span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.resume-input input {
+  font: inherit;
+  border: 1px solid #9eafa4;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.copy-meta {
+  font-size: 12px;
+  color: var(--muted);
+  padding-bottom: 10px;
+}
+.handover-empty {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+.handover-error {
+  margin: 8px 0;
+  font-weight: 600;
+}
+.handover-notice {
+  margin: 8px 0;
+  color: #175849;
+  font-weight: 600;
+  font-size: 13px;
+}
+.handover-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  background: #fbfdfb;
+}
+.handover-card[data-status='已领取'] {
+  border-color: #9cc4a4;
+  background: #f4f9f5;
+}
+.handover-card[data-status='已结清'] {
+  opacity: 0.78;
+}
+.handover-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+.handover-no {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 15px;
+  color: #163e32;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.badge-已签出 {
+  background: #fff4e0;
+  color: #9a5b06;
+  border-color: #ecc98f;
+}
+.badge-已领取 {
+  background: #e2efe4;
+  color: #163e32;
+  border-color: #9cc4a4;
+}
+.badge-已结清,
+.badge-ok {
+  background: #e8f0fe;
+  color: #1f4fa8;
+  border-color: #9db8e8;
+}
+.holder-tag {
+  font-size: 12px;
+  color: #344e40;
+}
+.handover-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 6px 18px;
+  margin: 10px 0;
+}
+.handover-fields dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.handover-fields dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.handover-fields .ref {
+  color: var(--muted);
+  font-size: 12px;
+}
+.missing-chip {
+  display: inline-block;
+  margin: 0 6px 4px 0;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: #fdeceb;
+  border: 1px solid #e0a39e;
+  color: #b42318;
+  font-size: 12px;
+}
+.reconcile-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px 12px;
+  align-items: end;
+  border-top: 1px dashed var(--border);
+  padding-top: 10px;
+}
+.reconcile-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.reconcile-form input {
+  font: inherit;
+  border: 1px solid #9eafa4;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+.reconcile-form .btn {
+  min-height: 38px;
+}
+.handover-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+.handover-trail {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: var(--muted);
+}
+.handover-trail ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+.handover-trail time {
+  font-family: 'IBM Plex Mono', monospace;
+  margin-right: 4px;
+}
+
+/* ============================================================
+   通用详情弹窗（列表与详情同一份业务编号）
+   ============================================================ */
+.detail-backdrop {
+  z-index: 30;
+}
+.detail-modal {
+  width: min(720px, 100%);
+}
+.detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.detail-head h3 {
+  margin: 0;
+}
+.detail-loading,
+.detail-notice {
+  font-size: 13px;
+  margin: 6px 0;
+}
+.detail-notice {
+  color: #175849;
+  font-weight: 600;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 18px;
+  margin: 12px 0;
+}
+.detail-field dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.detail-field dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+@media (max-width: 720px) {
+  .handover-resume .resume-input {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+  .reconcile-form {
+    grid-template-columns: 1fr;
+  }
+}
